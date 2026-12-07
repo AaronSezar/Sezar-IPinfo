@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://remote.fast/">
+  <a href="https://api.sezar.network/ipinfo">
     <img src="assets/sezar-ipinfo.webp" alt="SezarNetwork IP Address Information JSON API" width="340">
   </a>
 
@@ -7,7 +7,6 @@
   <p><strong>IP intelligence. Without the token limits.</strong></p>
   <p>A free, public IP address information API by SezarNetwork.<br>Instant IP geolocation and network information through a single HTTP request.</p>
 
-  <a href="https://remote.fast/"><img src="https://img.shields.io/badge/Quick%20Endpoint-remote.fast-00B8A9?style=for-the-badge" alt="Quick endpoint: remote.fast"></a>
   <a href="https://api.sezar.network/ipinfo"><img src="https://img.shields.io/badge/API-SezarNetwork-20252B?style=for-the-badge" alt="SezarNetwork API"></a>
   <br><br>
   <img src="https://img.shields.io/badge/Access-Public-2EA043?style=flat-square" alt="Public access">
@@ -55,22 +54,10 @@ The service does not require a dedicated SDK or additional software beyond an HT
 
 ### 1. Get your public IP address and its details
 
-Run either of the following commands in your terminal:
-
-```bash
-curl 'https://remote.fast/'
-```
-
-Or use the original SezarNetwork API endpoint:
+Run the following command in your terminal:
 
 ```bash
 curl 'https://api.sezar.network/ipinfo'
-```
-
-For convenience, the short domain can also be used with cURL as follows:
-
-```bash
-curl remote.fast
 ```
 
 When the `ip` parameter is omitted, the service returns information for the public IP address associated with the incoming request. If you are connected through a VPN or proxy, the returned address may be that network's public exit IP.
@@ -80,23 +67,16 @@ When the `ip` parameter is omitted, the service returns information for the publ
 Pass the address through the `ip` query parameter:
 
 ```bash
-curl 'https://remote.fast/?ip=8.8.8.8'
-```
-
-Or:
-
-```bash
 curl 'https://api.sezar.network/ipinfo?ip=8.8.8.8'
 ```
 
-Both endpoints provide access to the same service. Replace `8.8.8.8` with the IP address you want to look up.
+Replace `8.8.8.8` with the IP address you want to look up.
 
 ## API Reference
 
 | Property | Value |
 | :--- | :--- |
-| Original endpoint | `https://api.sezar.network/ipinfo` |
-| Short endpoint | `https://remote.fast/` |
+| API endpoint | `https://api.sezar.network/ipinfo` |
 | HTTP method | `GET` |
 | Authentication | None |
 | Query parameters | `ip` (optional) |
@@ -113,9 +93,7 @@ Both endpoints provide access to the same service. Replace `8.8.8.8` with the IP
 | Operation | Endpoint |
 | :--- | :--- |
 | Detect caller IP | [`api.sezar.network/ipinfo`](https://api.sezar.network/ipinfo) |
-| Detect caller IP (short URL) | [`remote.fast`](https://remote.fast/) |
 | Look up an IP | [`api.sezar.network/ipinfo?ip=8.8.8.8`](https://api.sezar.network/ipinfo?ip=8.8.8.8) |
-| Look up an IP (short URL) | [`remote.fast/?ip=8.8.8.8`](https://remote.fast/?ip=8.8.8.8) |
 
 ## Response Format
 
@@ -159,19 +137,19 @@ The following snippets are client-side usage examples only. No backend implement
 Print a formatted JSON response:
 
 ```bash
-curl -fsS 'https://remote.fast/' | jq .
+curl -fsS 'https://api.sezar.network/ipinfo' | jq .
 ```
 
 Extract only your public IP address:
 
 ```bash
-curl -fsS 'https://remote.fast/' | jq -r '.[0].ip'
+curl -fsS 'https://api.sezar.network/ipinfo' | jq -r '.[0].ip'
 ```
 
 Retrieve country and timezone for a specified IP:
 
 ```bash
-curl -fsS 'https://remote.fast/?ip=8.8.8.8' | jq '.[0] | {country, timezone}'
+curl -fsS 'https://api.sezar.network/ipinfo?ip=8.8.8.8' | jq '.[0] | {country, timezone}'
 ```
 
 ### Python 3
@@ -183,7 +161,7 @@ import json
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-endpoint = "https://remote.fast/"
+endpoint = "https://api.sezar.network/ipinfo"
 query = urlencode({"ip": "8.8.8.8"})
 
 with urlopen(f"{endpoint}?{query}", timeout=10) as response:
@@ -204,7 +182,7 @@ Using the built-in Fetch API:
 
 ```javascript
 async function lookupIP(ip) {
-    const url = new URL("https://remote.fast/");
+    const url = new URL("https://api.sezar.network/ipinfo");
     if (ip) url.searchParams.set("ip", ip);
 
     const response = await fetch(url, {
@@ -271,7 +249,7 @@ print_r($info);
 
 ## Integration Notes
 
-- Prefer HTTPS for all requests, including requests to `remote.fast`.
+- Use HTTPS for all API requests.
 - Set reasonable connection timeouts and handle HTTP, network, and JSON parsing failures.
 - Cache repeated lookups where appropriate to reduce unnecessary traffic.
 - Validate user-supplied IP addresses before making requests and use URL encoding when constructing query parameters.
@@ -305,11 +283,11 @@ No. The service is public and does not require registration or authentication to
 **Is there a monthly request limit?**  
 No. Sezar IPinfo is offered without a monthly request quota.
 
-**What is the difference between the two domains?**  
-`remote.fast` is the convenient short endpoint for accessing the Sezar IPinfo service. `api.sezar.network/ipinfo` is the original SezarNetwork endpoint.
+**What is the official API endpoint?**  
+Use `https://api.sezar.network/ipinfo` for all IP lookups.
 
 **Can I get information about an IP other than my own?**  
-Yes. Add `?ip=IP_ADDRESS` to either endpoint.
+Yes. Add `?ip=IP_ADDRESS` to the API endpoint.
 
 **Is the source code available?**  
 No. This repository documents the public API and provides integration examples, not the backend source code.
@@ -319,7 +297,7 @@ No. This repository documents the public API and provides integration examples, 
 <div align="center">
   <h3>Built by SezarNetwork</h3>
   <p>Making IP intelligence accessible to everyone.</p>
-  <a href="https://sezar.network/">SezarNetwork</a> · <a href="https://remote.fast/">remote.fast</a> · <a href="https://api.sezar.network/ipinfo">Public API</a> · <a href="https://github.com/AaronSezar">GitHub</a>
+  <a href="https://sezar.network/">SezarNetwork</a> · <a href="https://api.sezar.network/ipinfo">Public API</a> · <a href="https://github.com/AaronSezar">GitHub</a>
   <br><br>
   <sub>Established in 2022 · Free access · No API tokens</sub>
 </div>
